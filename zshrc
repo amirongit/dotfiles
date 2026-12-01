@@ -46,10 +46,12 @@ set_proxy() {
     echo "Usage: set_proxy <proxy_string>"
     return 1
   fi
+  local np="localhost,127.0.0.1,::1"
   export http_proxy="$1"
   export https_proxy="$1"
   export ftp_proxy="$1"
-  echo "Proxy variables set to $1"
+  export no_proxy=$np
+  echo "Proxy variables set to $1-($no_proxy)"
 }
 
 vlsrv() {
