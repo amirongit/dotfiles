@@ -7,16 +7,71 @@
         "special": "ask"
     },
     "tools": {
+        "*": "ask",
         "read": "allow",
         "grep": "allow",
         "find": "allow",
         "ls": "allow",
         "write": "ask",
-        "edit": "ask"
+        "edit": "ask",
+        "mcp__firecrawl__*": "allow",
+        "mcp__firecrawl__firecrawl_credit_usage": "deny",
+        "mcp__firecrawl__firecrawl_gov_search": "deny",
+        "mcp__firecrawl__firecrawl_alexandria*": "deny",
+        "mcp__firecrawl__firecrawl_save_skill": "ask",
+        "mcp__firecrawl__firecrawl_search_feedback": "ask",
+        "mcp__firecrawl__firecrawl_feedback": "ask",
+        "mcp__firecrawl__firecrawl_agent*": "ask",
+        "mcp__firecrawl__firecrawl_interact*": "ask",
+        "mcp__firecrawl__firecrawl_monitor_*": "ask",
+        "mcp__firecrawl__firecrawl_parse": "ask"
     },
     "bash": {
         "*": "ask",
+        "git *": "ask",
+        "git status": "allow",
+        "git diff *": "allow",
+        "git log *": "allow",
+        "ls *": "allow",
+        "cat *": "allow",
+        "pwd": "allow",
         "rm *": "deny",
-        "sudo *": "deny"
+        "rmdir *": "deny",
+        "sudo *": "deny",
+        "doas *": "deny",
+        "chmod *": "deny",
+        "chown *": "deny",
+        "mv *": "deny",
+        "cp *": "deny",
+        "truncate *": "deny",
+        "dd *": "deny",
+        "mkfs*": "deny",
+        "shutdown *": "deny",
+        "reboot": "deny",
+        "git push *": "deny",
+        "git reset --hard *": "deny",
+        "git clean *": "deny",
+        "git add *": "deny",
+        "git commit *": "deny",
+        "git checkout *": "deny",
+        "git switch *": "deny",
+        "git remote *": "deny",
+        "docker *": "deny",
+        "kubectl *": "deny"
+    },
+    "mcp": {
+        "*": "ask",
+        "mcp_status": "allow",
+        "mcp_list": "allow",
+        "mcp_search": "allow",
+        "mcp_describe": "allow",
+        "mcp_connect": "ask"
+    },
+    "skills": {
+        "*": "allow"
+    },
+    "special": {
+        "external_directory": "allow",
+        "doom_loop": "ask"
     }
 }
