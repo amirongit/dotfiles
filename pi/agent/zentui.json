@@ -125,7 +125,7 @@
       "mode": "tree"
     },
     "toolDisplay": {
-      "enabled": false,
+      "enabled": true,
       "style": "native",
       "registerToolOverrides": {
         "read": true,

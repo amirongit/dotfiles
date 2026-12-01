@@ -42,7 +42,7 @@
   "images": {
     "blockImages": true
   },
-  "lastChangelogVersion": "1.5.0",
+  "lastChangelogVersion": "1.7.0",
   "outputPad": 1,
   "packages": [
     "npm:pi-ask-user",
@@ -65,5 +65,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0"
   },
-  "hideThinkingBlock": true
+  "hideThinkingBlock": true,
+  "extensions": [
+    "+builtin:mcp"
+  ]
 }
