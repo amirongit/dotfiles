@@ -179,7 +179,7 @@ local function apply_highlights()
     })
 end
 
-vim.cmd.colorscheme("base16-solarized-dark")
+vim.cmd.colorscheme("base16-solarized-light")
 
 apply_highlights()
 
