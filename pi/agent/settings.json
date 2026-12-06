@@ -15,9 +15,9 @@
     "reserveTokens": 16384,
     "keepRecentTokens": 20000
   },
-  "defaultModel": "openrouter/free",
+  "defaultModel": "deepseek-v4.1-flash",
   "defaultProjectTrust": "ask",
-  "defaultProvider": "openrouter",
+  "defaultProvider": "opencode",
   "defaultThinkingLevel": "minimal",
   "defaultTools": [
     "+read",
@@ -42,7 +42,7 @@
   "images": {
     "blockImages": true
   },
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "outputPad": 1,
   "packages": [
     "npm:pi-ask-user",
