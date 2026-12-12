@@ -42,7 +42,7 @@
   "images": {
     "blockImages": true
   },
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "outputPad": 1,
   "packages": [
     "npm:pi-ask-user",
