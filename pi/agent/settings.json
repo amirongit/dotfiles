@@ -48,7 +48,9 @@
     "npm:pi-ask-user",
     "npm:pi-zentui",
     "npm:pi-permission-system",
-    "git:github.com/obra/superpowers"
+    "git:github.com/obra/superpowers",
+    "npm:pi-subagents",
+    "npm:pi-boomerang"
   ],
   "quietStartup": false,
   "showHardwareCursor": true,
@@ -63,9 +65,16 @@
     "hyperlinks": true
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0"
+    "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
+    "{\"source\":\"npm:pi-boomerang\",\"scope\":\"user\"}": "0.7.0"
   },
   "hideThinkingBlock": false,
+  "subagents": {
+    "projectRootResolution": "git-root",
+    "defaultModel": "deepseek-v4.1-flash",
+    "defaultProvider": "opencode"
+  },
   "extensions": [
     "+builtin:mcp"
   ]

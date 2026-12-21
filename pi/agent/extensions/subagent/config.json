@@ -1,0 +1,97 @@
+{
+    "modelResponseAliases": {},
+    "pinToolDeclarations": true,
+    "disabledFeatures": [],
+    "inlineToolDisplay": "rich",
+    "mainWindowRenderer": {
+        "horizontalSpacing": 0,
+        "compactResultMaxLines": 4
+    },
+    "enableSlashCommands": true,
+    "foregroundDetachShortcut": "alt+o",
+    "orcaProgressTabs": {
+        "enabled": false
+    },
+    "asyncByDefault": true,
+    "autoResume": true,
+    "sessionSwitch": {
+        "promptTimeoutMs": 60000,
+        "timeoutAnswer": "take"
+    },
+    "runnerLaunchers": {},
+    "defaultSubagentContext": "fresh",
+    "fastServiceTier": "priority",
+    "forkContext": {},
+    "fleetView": true,
+    "fleetViewPlacement": "aboveEditor",
+    "fleetKeybindings": {
+        "pageUp": [
+            "ctrl+k"
+        ],
+        "pageDown": [
+            "ctrl+j"
+        ],
+        "selectFirst": ["g"],
+        "selectLast": ["G"]
+    },
+    "asyncWidget": true,
+    "asyncWidgetCollapsed": false,
+    "asyncWidgetLayout": "rows",
+    "programStatus": true,
+    "activeRunsPrompt": false,
+    "resultScanLogging": "activity",
+    "forceTopLevelAsync": true,
+    "timeoutMs": 3600000,
+    "toolTimeoutMs": 3600000,
+    "checkpointBeforeDeadlineMs": 300000,
+    "control": {
+        "enabled": true,
+        "needsAttentionAfterMs": 60000,
+        "activeNoticeAfterMs": 240000,
+        "activeNoticeAfterTurns": "off",
+        "activeNoticeAfterTokens": "off",
+        "failedToolAttemptsBeforeAttention": 3,
+        "notifyOn": "both",
+        "notifyChannels": [
+            "event",
+            "async",
+            "intercom"
+        ]
+    },
+    "globalConcurrencyLimit": 10,
+    "maxSubagentSpawnsPerSession": 10,
+    "maxSubagentSpawnsPerRun": 64,
+    "maxActiveAsyncRunsPerSession": 4,
+    "scheduledRuns": {
+        "enabled": false,
+        "maxPending": 20
+    },
+    "parallel": {
+        "maxTasks": 8,
+        "concurrency": 4
+    },
+    "maxSubagentDepth": 1,
+    "intercomBridge": {
+        "mode": "always",
+        "resultDelivery": false
+    },
+    "worktreeProvider": "auto",
+    "worktreeBranchPrefix": "pi-subagents/",
+    "missions": {
+        "enabled": false
+    },
+    "authorityPolicy": {
+        "discardWorktree": "confirm",
+        "destructiveCleanup": "confirm",
+        "spawnBudgetGrant": "confirm",
+        "scheduleCreate": "auto",
+        "stopRun": "auto",
+        "steerRun": "auto",
+        "inspectorOpen": "auto",
+        "projectOpen": "confirm"
+    },
+    "artifactDir": "session",
+    "completionBatch": {
+        "enabled": false
+    }
+}
