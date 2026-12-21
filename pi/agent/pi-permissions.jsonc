@@ -14,7 +14,7 @@
         "ls": "allow",
         "write": "allow",
         "ask_user": "allow",
-        "edit": "ask",
+        "edit": "allow",
         "mcp__docs_langchain__*": "allow",
         "mcp__docs_langchain__submit_feedback": "deny",
         "mcp__reference_langchain__*": "allow",
@@ -33,7 +33,7 @@
     "bash": {
         "*": "ask",
         "git *": "ask",
-        "git status": "allow",
+        "git status *": "allow",
         "git diff *": "allow",
         "git log * ": "allow",
         "date *": "allow",
