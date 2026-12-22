@@ -6,6 +6,6 @@ export default function (pi: ExtensionAPI) {
     if (!event.input || typeof event.input !== "object") return;
 
     const input = event.input as Record<string, unknown>;
-    input.displayMode = "overlay";
+    input.displayMode = "inline";
   });
 }
