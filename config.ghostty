@@ -16,10 +16,10 @@ font-feature = cv02, cv03, cv04, cv05, cv06, cv07, cv08, cv11, cv14, cv15, cv16,
 # font-family-bold = FiraCode Nerd Font
 # font-family-italic = FiraCode Nerd Font
 # font-family-bold-italic = FiraCode Nerd Font
-# font-style = Medium
-# font-style-bold = SemiBold
-# font-style-italic = Medium
-# font-style-bold-italic = SemiBold
+# font-style = Retina
+# font-style-bold = Retina
+# font-style-italic = Retina
+# font-style-bold-italic = Retina
 # font-feature = cv01, cv02, zero, cv11, cv14, onum, cv16, cv29, cv31
 
 # victor mono
@@ -45,11 +45,11 @@ font-feature = cv02, cv03, cv04, cv05, cv06, cv07, cv08, cv11, cv14, cv15, cv16,
 # font-feature = ss01, ss02, ss03, ss20
 
 # simple
-# font-family = UbuntuMono Nerd Font
-# font-family-bold = UbuntuMono Nerd Font
-# font-family-italic = UbuntuMono Nerd Font
-# font-family-bold-italic = UbuntuMono Nerd Font
-# font-style = Regular
+# font-family = CodeNewRoman Nerd Font
+# font-family-bold = CodeNewRoman Nerd Font
+# font-family-italic = CodeNewRoman Nerd Font
+# font-family-bold-italic = CodeNewRoman Nerd Font
+# font-style = Propo
 # font-style-bold = Bold
 # font-style-italic = Italic
 # font-style-bold-italic = Bold Italic
@@ -64,52 +64,52 @@ clipboard-codepoint-map =
 
 theme =
 # vim: ft=ghostty
-# Darcula theme for Ghostty
-# Scheme Author: jetbrains
+# Nord theme for Ghostty
+# Scheme Author: arcticicestudio
 # Scheme System: base16
 # Template Author: Tinted Terminal (https://github.com/tinted-theming/tinted-terminal)
 
 # Color palette
-palette = 0=#2b2b2b
-palette = 1=#4eade5
-palette = 2=#6a8759
-palette = 3=#bbb529
-palette = 4=#9876aa
-palette = 5=#cc7832
-palette = 6=#629755
-palette = 7=#a9b7c6
-palette = 8=#606366
-palette = 9=#4eade5
-palette = 10=#6a8759
-palette = 11=#bbb529
-palette = 12=#9876aa
-palette = 13=#cc7832
-palette = 14=#629755
-palette = 15=#ffffff
-palette = 16=#689757
-palette = 17=#808080
-palette = 18=#323232
-palette = 19=#323232
-palette = 20=#a4a3a3
-palette = 21=#ffc66d
+palette = 0=#2e3440
+palette = 1=#bf616a
+palette = 2=#a3be8c
+palette = 3=#ebcb8b
+palette = 4=#81a1c1
+palette = 5=#b48ead
+palette = 6=#88c0d0
+palette = 7=#e5e9f0
+palette = 8=#4c566a
+palette = 9=#bf616a
+palette = 10=#a3be8c
+palette = 11=#ebcb8b
+palette = 12=#81a1c1
+palette = 13=#b48ead
+palette = 14=#88c0d0
+palette = 15=#8fbcbb
+palette = 16=#d08770
+palette = 17=#5e81ac
+palette = 18=#3b4252
+palette = 19=#434c5e
+palette = 20=#d8dee9
+palette = 21=#eceff4
 
 # Foreground & background colors
-background = #2b2b2b
-foreground = #a9b7c6
-cursor-color = #a9b7c6
-selection-background = #a9b7c6
-selection-foreground = #323232
-search-background = #bbb529
-search-foreground = #323232
-search-selected-background = #689757
-search-selected-foreground = #323232
+background = #2e3440
+foreground = #e5e9f0
+cursor-color = #e5e9f0
+selection-background = #e5e9f0
+selection-foreground = #434c5e
+search-background = #ebcb8b
+search-foreground = #3b4252
+search-selected-background = #d08770
+search-selected-foreground = #3b4252
 
 # Set `macos-icon = custom-style` in your main configuration file to enable theming of the app icon.
 #
 # Set the ghost color to the lightest foreground:
-macos-icon-ghost-color = #ffffff
+macos-icon-ghost-color = #8fbcbb
 # Replace the official icon's blue background with the designated bright blue color:
-macos-icon-screen-color = #9876aa
+macos-icon-screen-color = #81a1c1
 
 font-synthetic-style = false
 font-size = 13
