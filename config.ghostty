@@ -45,14 +45,14 @@ font-feature = cv02, cv03, cv04, cv05, cv06, cv07, cv08, cv11, cv14, cv15, cv16,
 # font-feature = ss01, ss02, ss03, ss20
 
 # simple
-# font-family = CodeNewRoman Nerd Font
-# font-family-bold = CodeNewRoman Nerd Font
-# font-family-italic = CodeNewRoman Nerd Font
-# font-family-bold-italic = CodeNewRoman Nerd Font
-# font-style = Propo
+# font-family = Agave Nerd Font
+# font-family-bold = Agave Nerd Font
+# font-family-italic = Agave Nerd Font
+# font-family-bold-italic = Agave Nerd Font
+# font-style = Regular
 # font-style-bold = Bold
-# font-style-italic = Italic
-# font-style-bold-italic = Bold Italic
+# font-style-italic = Regular
+# font-style-bold-italic = Bold
 # font-feature =
 
 font-variation =
@@ -112,7 +112,7 @@ macos-icon-ghost-color = #8fbcbb
 macos-icon-screen-color = #81a1c1
 
 font-synthetic-style = false
-font-size = 13
+font-size = 16
 font-thicken = false
 font-thicken-strength =
 font-shaping-break = cursor
