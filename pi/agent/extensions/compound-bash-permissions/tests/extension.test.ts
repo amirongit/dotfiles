@@ -50,38 +50,53 @@ function bashEvent(command: string) {
   return { toolName: "bash", input: { command } };
 }
 
+function selectUi(response: string | undefined) {
+  const calls: Array<{ title: string; options: string[]; opts?: unknown }> = [];
+  return {
+    calls,
+    select: async (title: string, options: string[], opts?: unknown) => {
+      calls.push({ title, options, opts });
+      return response;
+    },
+  };
+}
+
 test("blocks denied segment via hook", async () => {
   const env = makeEnv();
   const { handler, restore } = loadHandler(env.agentDir);
+  const ui = selectUi("Allow");
   try {
     const result = await handler(bashEvent("ls; find . -delete"), {
       cwd: env.cwd,
       hasUI: true,
-      ui: { confirm: async () => true },
+      ui,
     });
     assert.deepEqual((result as { block?: boolean }).block, true);
+    assert.equal(ui.calls.length, 0);
   } finally {
     restore();
     rmSync(env.root, { recursive: true, force: true });
   }
 });
 
-test("prompts for ask segment when full command would be allowed", async () => {
+test("prompts with Allow/Reject permission options and allows on Allow", async () => {
   const env = makeEnv();
   const { handler, restore } = loadHandler(env.agentDir);
-  let prompts = 0;
+  const ui = selectUi("Allow");
   try {
     const result = await handler(bashEvent("ls; rm -rf x"), {
       cwd: env.cwd,
       hasUI: true,
-      ui: {
-        confirm: async () => {
-          prompts += 1;
-          return true;
-        },
-      },
+      ui,
     });
-    assert.equal(prompts, 1);
+    assert.deepEqual(ui.calls, [
+      {
+        title:
+          'Allow compound bash command?\nCompound bash command requires approval:\n- "rm -rf x" (ask; pattern "*")\nCommand: ls; rm -rf x',
+        options: ["Allow", "Reject"],
+        opts: { blockedKind: "permission" },
+      },
+    ]);
     assert.equal(result, undefined);
   } finally {
     restore();
@@ -89,16 +104,36 @@ test("prompts for ask segment when full command would be allowed", async () => {
   }
 });
 
-test("blocks prompted command when user rejects", async () => {
+test("blocks prompted command when user selects Reject", async () => {
   const env = makeEnv();
   const { handler, restore } = loadHandler(env.agentDir);
+  const ui = selectUi("Reject");
   try {
     const result = await handler(bashEvent("ls; rm -rf x"), {
       cwd: env.cwd,
       hasUI: true,
-      ui: { confirm: async () => false },
+      ui,
     });
     assert.equal((result as { block?: boolean }).block, true);
+    assert.equal(ui.calls.length, 1);
+  } finally {
+    restore();
+    rmSync(env.root, { recursive: true, force: true });
+  }
+});
+
+test("blocks prompted command when user dismisses the dialog", async () => {
+  const env = makeEnv();
+  const { handler, restore } = loadHandler(env.agentDir);
+  const ui = selectUi(undefined);
+  try {
+    const result = await handler(bashEvent("ls; rm -rf x"), {
+      cwd: env.cwd,
+      hasUI: true,
+      ui,
+    });
+    assert.equal((result as { block?: boolean }).block, true);
+    assert.equal(ui.calls.length, 1);
   } finally {
     restore();
     rmSync(env.root, { recursive: true, force: true });
@@ -108,19 +143,14 @@ test("blocks prompted command when user rejects", async () => {
 test("defers without prompting when full command already asks", async () => {
   const env = makeEnv();
   const { handler, restore } = loadHandler(env.agentDir);
-  let prompts = 0;
+  const ui = selectUi("Allow");
   try {
     const result = await handler(bashEvent("rm x; ls"), {
       cwd: env.cwd,
       hasUI: true,
-      ui: {
-        confirm: async () => {
-          prompts += 1;
-          return true;
-        },
-      },
+      ui,
     });
-    assert.equal(prompts, 0);
+    assert.equal(ui.calls.length, 0);
     assert.equal(result, undefined);
   } finally {
     restore();
@@ -131,19 +161,14 @@ test("defers without prompting when full command already asks", async () => {
 test("allows allowed compound command without prompting", async () => {
   const env = makeEnv();
   const { handler, restore } = loadHandler(env.agentDir);
-  let prompts = 0;
+  const ui = selectUi("Allow");
   try {
     const result = await handler(bashEvent("ls && ls -la"), {
       cwd: env.cwd,
       hasUI: true,
-      ui: {
-        confirm: async () => {
-          prompts += 1;
-          return true;
-        },
-      },
+      ui,
     });
-    assert.equal(prompts, 0);
+    assert.equal(ui.calls.length, 0);
     assert.equal(result, undefined);
   } finally {
     restore();

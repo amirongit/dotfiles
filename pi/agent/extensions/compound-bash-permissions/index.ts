@@ -28,11 +28,12 @@ export default function (pi: ExtensionAPI) {
       };
     }
 
-    const approved = await ctx.ui.confirm(
-      "Allow compound bash command?",
-      decision.message ?? "Allow this command?",
+    const choice = await ctx.ui.select(
+      `Allow compound bash command?\n${decision.message ?? "Allow this command?"}`,
+      ["Allow", "Reject"],
+      { blockedKind: "permission" },
     );
-    if (!approved) {
+    if (choice !== "Allow") {
       return {
         block: true,
         reason: "User denied compound bash command.",
