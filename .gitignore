@@ -4,3 +4,8 @@ mcp-auth.json
 models-store.json
 npm/
 sessions/
+*.log
+free-telemetry.json
+free.json
+free-refresh-sync.json
+opencode-catalog-cache.json
